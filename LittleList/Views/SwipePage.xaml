@@ -1,59 +1,212 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Swipe screen, following the "LittleList swipe screen" design (LittleList design system). -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:LittleList.ViewModels"
              x:Class="LittleList.Views.SwipePage"
              x:DataType="vm:SwipeViewModel"
-             Title="LittleList">
+             Title="LittleList"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface100}, Dark={StaticResource LLSurface100Night}}">
 
-    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="20">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="NunitoSans" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
 
-        <Picker Grid.Row="0"
-                ItemsSource="{Binding FilterOptions}"
-                SelectedIndex="{Binding FilterIndex}"
-                SemanticProperties.Description="Name filter" />
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          RowSpacing="16"
+          Padding="24,20,24,24"
+          MaximumWidthRequest="600">
 
-        <Grid Grid.Row="1">
+        <!-- Logo lockup: elephant mark + wordmark -->
+        <HorizontalStackLayout Grid.Row="0"
+                               Spacing="8"
+                               HorizontalOptions="Center"
+                               SemanticProperties.Description="LittleList">
+            <Image Source="elephant_mark.png"
+                   WidthRequest="44" HeightRequest="44"
+                   Aspect="AspectFit"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <Label Text="LittleList"
+                   FontFamily="CormorantRegular"
+                   FontSize="35"
+                   CharacterSpacing="0.35"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- Segmented "Show names for" control -->
+        <Border Grid.Row="1"
+                Padding="4"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 999"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface300}, Dark={StaticResource LLSurface300Night}}">
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="4"
+                  RadioButtonGroup.GroupName="gender"
+                  RadioButtonGroup.SelectedValue="{Binding SelectedFilter}"
+                  SemanticProperties.Description="Show names for">
+                <RadioButton Grid.Column="0" Style="{StaticResource LLSegment}" Content="Boys" Value="Boys" />
+                <RadioButton Grid.Column="1" Style="{StaticResource LLSegment}" Content="Girls" Value="Girls" />
+                <RadioButton Grid.Column="2" Style="{StaticResource LLSegment}" Content="Both" Value="Both" />
+            </Grid>
+        </Border>
+
+        <!-- Card stack -->
+        <Grid Grid.Row="2">
+
+            <!-- Decorative card peeking out behind the current one -->
+            <Border IsVisible="{Binding HasCurrent}"
+                    Margin="20,0,20,24"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 32"
+                    Stroke="{AppThemeBinding Light={StaticResource LLBorderSubtle}, Dark={StaticResource LLBorderSubtleNight}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}"
+                    InputTransparent="True">
+                <Border.Shadow>
+                    <Shadow Brush="{AppThemeBinding Light={StaticResource LLShadowBrush}, Dark={StaticResource LLShadowNightBrush}}"
+                            Offset="0,4" Radius="16" Opacity="0.06" />
+                </Border.Shadow>
+            </Border>
+
+            <!-- The name card -->
             <Border x:Name="Card"
                     IsVisible="{Binding HasCurrent}"
-                    Background="{AppThemeBinding Light=White, Dark={StaticResource Gray900}}"
-                    Stroke="{StaticResource Gray200}"
-                    Padding="24">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="24" />
-                </Border.StrokeShape>
+                    Margin="0,14,0,0"
+                    Padding="0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 32"
+                    Stroke="{AppThemeBinding Light={StaticResource LLBorderSubtle}, Dark={StaticResource LLBorderSubtleNight}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}">
+                <Border.Shadow>
+                    <Shadow Brush="{AppThemeBinding Light={StaticResource LLShadowBrush}, Dark={StaticResource LLShadowNightBrush}}"
+                            Offset="0,12" Radius="32" Opacity="0.12" />
+                </Border.Shadow>
                 <Border.GestureRecognizers>
                     <PanGestureRecognizer PanUpdated="OnPan" />
                 </Border.GestureRecognizers>
 
                 <Grid>
-                    <Label Text="{Binding Current.Text}"
-                           FontSize="48"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"
-                           SemanticProperties.HeadingLevel="Level1" />
+                    <Grid RowDefinitions="Auto,*" Padding="24,32">
 
-                    <Label x:Name="SaveLabel" Text="SAVE" Opacity="0"
-                           TextColor="Green" FontSize="32" FontAttributes="Bold"
-                           HorizontalOptions="Start" VerticalOptions="Start" />
-                    <Label x:Name="NopeLabel" Text="NOPE" Opacity="0"
-                           TextColor="Red" FontSize="32" FontAttributes="Bold"
-                           HorizontalOptions="End" VerticalOptions="Start" />
+                        <!-- Origin and popularity tags -->
+                        <FlexLayout Grid.Row="0"
+                                    IsVisible="{Binding HasTags}"
+                                    Wrap="Wrap"
+                                    JustifyContent="Center"
+                                    AlignItems="Center">
+                            <Border Style="{StaticResource LLTag}"
+                                    Margin="4"
+                                    IsVisible="{Binding HasOrigin}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSky}, Dark={StaticResource LLSkyNight}}">
+                                <Label Style="{StaticResource LLTagText}" Text="{Binding OriginTag}" />
+                            </Border>
+                            <Border Style="{StaticResource LLTag}"
+                                    Margin="4"
+                                    IsVisible="{Binding HasRank}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface300}, Dark={StaticResource LLSurface300Night}}">
+                                <Label Style="{StaticResource LLTagText}" Text="{Binding RankTag}" />
+                            </Border>
+                        </FlexLayout>
+
+                        <!-- Name, pronunciation and meaning -->
+                        <VerticalStackLayout Grid.Row="1"
+                                             Spacing="48"
+                                             VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Current.Text}"
+                                       FontFamily="CormorantLight"
+                                       FontSize="{OnIdiom Phone=72, Default=96}"
+                                       CharacterSpacing="-0.7"
+                                       LineBreakMode="WordWrap"
+                                       SemanticProperties.HeadingLevel="Level1" />
+                                <Label Text="{Binding Current.Pronunciation}"
+                                       IsVisible="{Binding HasPronunciation}"
+                                       FontFamily="CormorantItalic"
+                                       FontSize="{OnIdiom Phone=22, Default=26}"
+                                       TextColor="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasMeaning}">
+                                <Label Text="Meaning" Style="{StaticResource LLEyebrow}" />
+                                <Label Text="{Binding Current.Meaning}"
+                                       FontFamily="CormorantItalic"
+                                       FontSize="{OnIdiom Phone=28, Default=32}"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Stamps that fade in while dragging -->
+                    <Border x:Name="LoveStamp" Style="{StaticResource LLStamp}" HorizontalOptions="Start">
+                        <Label Text="Love" Style="{StaticResource LLTagText}" />
+                    </Border>
+                    <Border x:Name="PassStamp" Style="{StaticResource LLStamp}" HorizontalOptions="End">
+                        <Label Text="Pass" Style="{StaticResource LLTagText}" />
+                    </Border>
                 </Grid>
             </Border>
 
-            <Label Text="You've seen every name!"
-                   IsVisible="{Binding IsDeckEmpty}"
-                   HorizontalOptions="Center" VerticalOptions="Center" />
+            <!-- Empty deck -->
+            <VerticalStackLayout IsVisible="{Binding IsDeckEmpty}"
+                                 Spacing="16"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
+                <Image Source="elephant_mark.png"
+                       WidthRequest="120" HeightRequest="120"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
+                <Label Text="You've seen every name!"
+                       FontFamily="CormorantLight"
+                       FontSize="36"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Try another filter above to see more names."
+                       FontSize="16"
+                       TextColor="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+            </VerticalStackLayout>
         </Grid>
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
-            <Button Grid.Column="0" Text="✕ Discard" Clicked="OnDiscardClicked"
-                    IsEnabled="{Binding HasCurrent}"
-                    SemanticProperties.Hint="Discard this name" />
-            <Button Grid.Column="1" Text="♥ Save" Clicked="OnSaveClicked"
-                    IsEnabled="{Binding HasCurrent}"
-                    SemanticProperties.Hint="Save this name" />
-        </Grid>
+        <!-- Pass / Love buttons -->
+        <HorizontalStackLayout Grid.Row="3"
+                               IsVisible="{Binding HasCurrent}"
+                               Spacing="48"
+                               Padding="0,8"
+                               HorizontalOptions="Center">
+            <Grid WidthRequest="72" HeightRequest="72">
+                <Button Style="{StaticResource LLPassButton}"
+                        Clicked="OnPassClicked"
+                        SemanticProperties.Description="{Binding PassLabel}" />
+                <Path Data="M7 7l10 10M17 7L7 17"
+                      WidthRequest="24" HeightRequest="24"
+                      Scale="1.3333"
+                      Aspect="None"
+                      HorizontalOptions="Center" VerticalOptions="Center"
+                      StrokeThickness="1.75"
+                      StrokeLineCap="Round"
+                      StrokeLineJoin="Round"
+                      Stroke="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}"
+                      InputTransparent="True" />
+            </Grid>
+            <Grid WidthRequest="72" HeightRequest="72">
+                <Button Style="{StaticResource LLLoveButton}"
+                        Clicked="OnLoveClicked"
+                        SemanticProperties.Description="{Binding LoveLabel}" />
+                <Path Data="M12 20.4s-7.6-4.7-7.6-10.3A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.6 2.6c0 5.6-7.6 10.3-7.6 10.3z"
+                      WidthRequest="24" HeightRequest="24"
+                      Scale="1.3333"
+                      Aspect="None"
+                      HorizontalOptions="Center" VerticalOptions="Center"
+                      StrokeThickness="1.75"
+                      StrokeLineCap="Round"
+                      StrokeLineJoin="Round"
+                      Fill="Transparent"
+                      Stroke="{AppThemeBinding Light={StaticResource LLLove}, Dark={StaticResource LLLoveNight}}"
+                      InputTransparent="True" />
+            </Grid>
+        </HorizontalStackLayout>
     </Grid>
 </ContentPage>

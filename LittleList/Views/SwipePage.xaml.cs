@@ -31,8 +31,8 @@ public partial class SwipePage : ContentPage
                 Card.TranslationX = e.TotalX;
                 Card.TranslationY = e.TotalY * 0.3;
                 Card.Rotation = e.TotalX / 20;
-                SaveLabel.Opacity = Math.Clamp(e.TotalX / SwipeThreshold, 0, 1);
-                NopeLabel.Opacity = Math.Clamp(-e.TotalX / SwipeThreshold, 0, 1);
+                LoveStamp.Opacity = Math.Clamp(e.TotalX / SwipeThreshold, 0, 1);
+                PassStamp.Opacity = Math.Clamp(-e.TotalX / SwipeThreshold, 0, 1);
                 break;
 
             case GestureStatus.Completed:
@@ -50,12 +50,22 @@ public partial class SwipePage : ContentPage
         if (_busy) return;
         _busy = true;
 
+        // Show the matching stamp when the card is sent off with a button.
+        var stamp = direction > 0 ? LoveStamp : PassStamp;
         await Task.WhenAll(
+            stamp.FadeToAsync(1, 100),
             Card.TranslateToAsync(direction * Width * 1.5, Card.TranslationY, 250, Easing.CubicIn),
             Card.RotateToAsync(direction * 30, 250));
 
         await _vm.DecideAsync(direction > 0 ? DecisionStatus.Saved : DecisionStatus.Discarded);
         ResetCard();
+
+        // Let the next name settle in gently.
+        Card.Opacity = 0;
+        Card.Scale = 0.96;
+        await Task.WhenAll(
+            Card.FadeToAsync(1, 180, Easing.CubicOut),
+            Card.ScaleToAsync(1, 180, Easing.CubicOut));
         _busy = false;
     }
 
@@ -65,17 +75,17 @@ public partial class SwipePage : ContentPage
         await Task.WhenAll(
             Card.TranslateToAsync(0, 0, 200, Easing.SpringOut),
             Card.RotateToAsync(0, 200),
-            SaveLabel.FadeToAsync(0, 150),
-            NopeLabel.FadeToAsync(0, 150));
+            LoveStamp.FadeToAsync(0, 150),
+            PassStamp.FadeToAsync(0, 150));
         _busy = false;
     }
 
     void ResetCard()
     {
         Card.TranslationX = Card.TranslationY = Card.Rotation = 0;
-        SaveLabel.Opacity = NopeLabel.Opacity = 0;
+        LoveStamp.Opacity = PassStamp.Opacity = 0;
     }
 
-    void OnSaveClicked(object? s, EventArgs e) => _ = FlyOffAsync(1);
-    void OnDiscardClicked(object? s, EventArgs e) => _ = FlyOffAsync(-1);
+    void OnLoveClicked(object? s, EventArgs e) => _ = FlyOffAsync(1);
+    void OnPassClicked(object? s, EventArgs e) => _ = FlyOffAsync(-1);
 }

@@ -16,6 +16,11 @@ public static class MauiProgram
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("CormorantGaramond-Regular.ttf", "CormorantRegular");
+                fonts.AddFont("CormorantGaramond-Light.ttf", "CormorantLight");
+                fonts.AddFont("CormorantGaramond-Italic.ttf", "CormorantItalic");
+                fonts.AddFont("NunitoSans-Regular.ttf", "NunitoSans");
+                fonts.AddFont("NunitoSans-SemiBold.ttf", "NunitoSansSemiBold");
             });
 
         builder.Services.AddSingleton<NameDatabase>();

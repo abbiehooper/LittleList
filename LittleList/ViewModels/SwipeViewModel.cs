@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LittleList.Models;
 using LittleList.Services;
@@ -9,20 +9,41 @@ public partial class SwipeViewModel(NameDatabase db) : ObservableObject
 {
     readonly Queue<BabyName> _queue = new();
 
-    public string[] FilterOptions { get; } = ["Both", "Boys", "Girls"];
+    public const string Boys = "Boys";
+    public const string Girls = "Girls";
+    public const string Both = "Both";
 
-    [ObservableProperty] int filterIndex;
+    /// Segments of the "Show names for" control, in display order.
+    public string[] FilterOptions { get; } = [Boys, Girls, Both];
+
+    [ObservableProperty] string selectedFilter = Both;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasCurrent), nameof(IsDeckEmpty))]
+    [NotifyPropertyChangedFor(nameof(HasCurrent), nameof(IsDeckEmpty),
+        nameof(OriginTag), nameof(HasOrigin), nameof(RankTag), nameof(HasRank),
+        nameof(HasTags), nameof(HasPronunciation), nameof(HasMeaning),
+        nameof(PassLabel), nameof(LoveLabel))]
     BabyName? current;
 
     public bool HasCurrent => Current is not null;
     public bool IsDeckEmpty => Current is null;
 
-    Gender? Filter => FilterIndex switch { 1 => Gender.Boy, 2 => Gender.Girl, _ => null };
+    public string? OriginTag => string.IsNullOrWhiteSpace(Current?.Origin) ? null : $"{Current.Origin} origin";
+    public bool HasOrigin => OriginTag is not null;
 
-    partial void OnFilterIndexChanged(int value) => LoadCommand.Execute(null);
+    public string? RankTag => Current is { Rank: > 0 } n ? $"{Ordinal(n.Rank)} most popular" : null;
+    public bool HasRank => RankTag is not null;
+
+    public bool HasTags => HasOrigin || HasRank;
+    public bool HasPronunciation => !string.IsNullOrWhiteSpace(Current?.Pronunciation);
+    public bool HasMeaning => !string.IsNullOrWhiteSpace(Current?.Meaning);
+
+    public string PassLabel => Current is null ? "Pass" : $"Pass on {Current.Text}";
+    public string LoveLabel => Current is null ? "Love" : $"Love {Current.Text}";
+
+    Gender? Filter => SelectedFilter switch { Boys => Gender.Boy, Girls => Gender.Girl, _ => null };
+
+    partial void OnSelectedFilterChanged(string value) => LoadCommand.Execute(null);
 
     [RelayCommand]
     public async Task LoadAsync()
@@ -44,5 +65,17 @@ public partial class SwipeViewModel(NameDatabase db) : ObservableObject
         await db.SaveDecisionAsync(Current.Id, status);
         if (_queue.Count == 0) await FillAsync();
         Current = _queue.Count > 0 ? _queue.Dequeue() : null;
+    }
+
+    static string Ordinal(int n)
+    {
+        var suffix = (n % 100) is 11 or 12 or 13 ? "th" : (n % 10) switch
+        {
+            1 => "st",
+            2 => "nd",
+            3 => "rd",
+            _ => "th"
+        };
+        return $"{n}{suffix}";
     }
 }

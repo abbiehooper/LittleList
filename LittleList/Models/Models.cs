@@ -13,6 +13,7 @@ public class BabyName
     public int Rank { get; set; }          // popularity, 1 = most popular
     public string? Origin { get; set; }
     public string? Meaning { get; set; }
+    public string? Pronunciation { get; set; }
 }
 
 public class Decision
