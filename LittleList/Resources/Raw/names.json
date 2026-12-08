@@ -2,51 +2,274 @@
   {
     "Text": "Olivia",
     "Gender": 1,
-    "Rank": 1
+    "Rank": 1,
+    "Origin": "Latin",
+    "Meaning": "Olive tree.",
+    "Pronunciation": "oh-LIV-ee-uh"
   },
   {
     "Text": "Amelia",
     "Gender": 1,
-    "Rank": 2
+    "Rank": 2,
+    "Origin": "Germanic",
+    "Meaning": "Work.",
+    "Pronunciation": "uh-MEE-lee-uh"
   },
   {
     "Text": "Isla",
     "Gender": 1,
-    "Rank": 3
+    "Rank": 3,
+    "Origin": "Scottish",
+    "Meaning": "Island.",
+    "Pronunciation": "EYE-luh"
   },
   {
     "Text": "Ivy",
     "Gender": 1,
-    "Rank": 4
+    "Rank": 4,
+    "Origin": "English",
+    "Meaning": "The climbing ivy plant.",
+    "Pronunciation": "EYE-vee"
   },
   {
     "Text": "Freya",
     "Gender": 1,
-    "Rank": 5
+    "Rank": 5,
+    "Origin": "Norse",
+    "Meaning": "Lady.",
+    "Pronunciation": "FRAY-uh"
+  },
+  {
+    "Text": "Lily",
+    "Gender": 1,
+    "Rank": 11,
+    "Origin": "English",
+    "Meaning": "The lily flower.",
+    "Pronunciation": "LIL-ee"
+  },
+  {
+    "Text": "Rosie",
+    "Gender": 1,
+    "Rank": 12,
+    "Origin": "English",
+    "Meaning": "Rose.",
+    "Pronunciation": "ROH-zee"
+  },
+  {
+    "Text": "Sophia",
+    "Gender": 1,
+    "Rank": 13,
+    "Origin": "Greek",
+    "Meaning": "Wisdom.",
+    "Pronunciation": "soh-FEE-uh"
+  },
+  {
+    "Text": "Willow",
+    "Gender": 1,
+    "Rank": 22,
+    "Origin": "English",
+    "Meaning": "The willow tree.",
+    "Pronunciation": "WIL-oh"
+  },
+  {
+    "Text": "Maeve",
+    "Gender": 1,
+    "Rank": 23,
+    "Origin": "Irish",
+    "Meaning": "She who intoxicates.",
+    "Pronunciation": "MAYV"
+  },
+  {
+    "Text": "Aurora",
+    "Gender": 1,
+    "Rank": 101,
+    "Origin": "Latin",
+    "Meaning": "Dawn.",
+    "Pronunciation": "aw-ROR-uh"
+  },
+  {
+    "Text": "Seren",
+    "Gender": 1,
+    "Rank": 111,
+    "Origin": "Welsh",
+    "Meaning": "Star.",
+    "Pronunciation": "SERR-en"
+  },
+  {
+    "Text": "Anastasia",
+    "Gender": 1,
+    "Rank": 142,
+    "Origin": "Greek",
+    "Meaning": "Resurrection.",
+    "Pronunciation": "an-uh-STAY-zhuh"
+  },
+  {
+    "Text": "Gwendolyn",
+    "Gender": 1,
+    "Rank": 402,
+    "Origin": "Welsh",
+    "Meaning": "White ring.",
+    "Pronunciation": "GWEN-duh-lin"
+  },
+  {
+    "Text": "Evelyn",
+    "Gender": 1,
+    "Rank": 21,
+    "Origin": "English",
+    "Pronunciation": "EV-uh-lin"
+  },
+  {
+    "Text": "Clementine",
+    "Gender": 1,
+    "Rank": 0,
+    "Origin": "French",
+    "Meaning": "Merciful.",
+    "Pronunciation": "KLEM-un-tyne"
+  },
+  {
+    "Text": "Wren",
+    "Gender": 1,
+    "Rank": 0
   },
   {
     "Text": "Noah",
     "Gender": 0,
-    "Rank": 1
+    "Rank": 1,
+    "Origin": "Hebrew",
+    "Meaning": "Rest.",
+    "Pronunciation": "NOH-uh"
   },
   {
     "Text": "Muhammad",
     "Gender": 0,
-    "Rank": 2
+    "Rank": 2,
+    "Origin": "Arabic",
+    "Meaning": "Praised.",
+    "Pronunciation": "moo-HAM-ad"
   },
   {
     "Text": "Oliver",
     "Gender": 0,
-    "Rank": 3
+    "Rank": 3,
+    "Origin": "Latin",
+    "Meaning": "Olive tree.",
+    "Pronunciation": "OL-iv-er"
   },
   {
     "Text": "Arthur",
     "Gender": 0,
-    "Rank": 4
+    "Rank": 4,
+    "Origin": "Celtic",
+    "Meaning": "Bear.",
+    "Pronunciation": "AR-thur"
   },
   {
     "Text": "Leo",
     "Gender": 0,
-    "Rank": 5
+    "Rank": 5,
+    "Origin": "Latin",
+    "Meaning": "Lion.",
+    "Pronunciation": "LEE-oh"
+  },
+  {
+    "Text": "George",
+    "Gender": 0,
+    "Rank": 11,
+    "Origin": "Greek",
+    "Meaning": "Farmer.",
+    "Pronunciation": "JORJ"
+  },
+  {
+    "Text": "Theodore",
+    "Gender": 0,
+    "Rank": 12,
+    "Origin": "Greek",
+    "Meaning": "Gift of God.",
+    "Pronunciation": "THEE-uh-dor"
+  },
+  {
+    "Text": "Finley",
+    "Gender": 0,
+    "Rank": 13,
+    "Origin": "Gaelic",
+    "Meaning": "Fair-haired warrior.",
+    "Pronunciation": "FIN-lee"
+  },
+  {
+    "Text": "Jasper",
+    "Gender": 0,
+    "Rank": 21,
+    "Origin": "Persian",
+    "Meaning": "Treasurer.",
+    "Pronunciation": "JAS-per"
+  },
+  {
+    "Text": "Alfie",
+    "Gender": 0,
+    "Rank": 22,
+    "Origin": "English",
+    "Meaning": "Elf counsel.",
+    "Pronunciation": "AL-fee"
+  },
+  {
+    "Text": "Ezra",
+    "Gender": 0,
+    "Rank": 23,
+    "Origin": "Hebrew",
+    "Meaning": "Help.",
+    "Pronunciation": "EZ-ruh"
+  },
+  {
+    "Text": "Rowan",
+    "Gender": 0,
+    "Rank": 87,
+    "Origin": "Gaelic",
+    "Meaning": "Little red one.",
+    "Pronunciation": "ROH-un"
+  },
+  {
+    "Text": "Maximilian",
+    "Gender": 0,
+    "Rank": 101,
+    "Origin": "Latin",
+    "Meaning": "Greatest.",
+    "Pronunciation": "mak-sih-MIL-ee-un"
+  },
+  {
+    "Text": "Oisín",
+    "Gender": 0,
+    "Rank": 312,
+    "Origin": "Irish",
+    "Meaning": "Little deer.",
+    "Pronunciation": "uh-SHEEN"
+  },
+  {
+    "Text": "Ignatius",
+    "Gender": 0,
+    "Rank": 1003,
+    "Origin": "Latin",
+    "Meaning": "Fiery one, from the old Roman family name Egnatius.",
+    "Pronunciation": "ig-NAY-shus"
+  },
+  {
+    "Text": "Jack",
+    "Gender": 0,
+    "Rank": 15,
+    "Origin": "English",
+    "Meaning": "God is gracious."
+  },
+  {
+    "Text": "Ziggy",
+    "Gender": 0,
+    "Rank": 0,
+    "Pronunciation": "ZIG-ee"
+  },
+  {
+    "Text": "Bartholomew",
+    "Gender": 0,
+    "Rank": 0,
+    "Origin": "Aramaic",
+    "Meaning": "Son of Talmai.",
+    "Pronunciation": "bar-THOL-uh-myoo"
   }
 ]

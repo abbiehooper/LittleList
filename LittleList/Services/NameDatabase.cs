@@ -23,19 +23,51 @@ public class NameDatabase
             await _db.CreateTableAsync<NameList>();
             await _db.CreateTableAsync<ListEntry>();
 
-            if (await _db.Table<BabyName>().CountAsync() == 0)
-            {
-                await using var stream = await FileSystem.OpenAppPackageFileAsync("names.json");
-                var names = await JsonSerializer.DeserializeAsync<List<BabyName>>(
-                    stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                if (names is not null) await _db.InsertAllAsync(names);
-            }
+            await SyncNamesAsync();
             _ready = true;
         }
         finally { _initLock.Release(); }
     }
 
-    /// Undecided names, most popular first. gender == null means both.
+    /// Brings the names table in line with names.json: adds new names and refreshes the
+    /// details of existing ones, so edits to the file show up without clearing app data.
+    /// Saved decisions are kept.
+    async Task SyncNamesAsync()
+    {
+        await using var stream = await FileSystem.OpenAppPackageFileAsync("names.json");
+        var names = await JsonSerializer.DeserializeAsync<List<BabyName>>(
+            stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        if (names is null) return;
+
+        var existing = (await _db.Table<BabyName>().ToListAsync())
+            .GroupBy(n => (n.Text, n.Gender))
+            .ToDictionary(g => g.Key, g => g.First());
+
+        var toInsert = new List<BabyName>();
+        var toUpdate = new List<BabyName>();
+        foreach (var name in names)
+        {
+            if (!existing.TryGetValue((name.Text, name.Gender), out var row))
+            {
+                toInsert.Add(name);
+                continue;
+            }
+            if (row.Rank == name.Rank && row.Origin == name.Origin &&
+                row.Meaning == name.Meaning && row.Pronunciation == name.Pronunciation)
+                continue;
+
+            row.Rank = name.Rank;
+            row.Origin = name.Origin;
+            row.Meaning = name.Meaning;
+            row.Pronunciation = name.Pronunciation;
+            toUpdate.Add(row);
+        }
+
+        if (toInsert.Count > 0) await _db.InsertAllAsync(toInsert);
+        if (toUpdate.Count > 0) await _db.UpdateAllAsync(toUpdate);
+    }
+
+    /// Undecided names, most popular first; names without a rank (0) come last. gender == null means both.
     public async Task<List<BabyName>> GetDeckAsync(Gender? gender, int take)
     {
         await InitAsync();
@@ -45,10 +77,10 @@ public class NameDatabase
             WHERE d.NameId IS NULL
             """;
         if (gender is null)
-            return await _db.QueryAsync<BabyName>(sql + " ORDER BY n.Rank LIMIT ?", take);
+            return await _db.QueryAsync<BabyName>(sql + " ORDER BY n.Rank = 0, n.Rank LIMIT ?", take);
 
         return await _db.QueryAsync<BabyName>(
-            sql + " AND n.Gender = ? ORDER BY n.Rank LIMIT ?", (int)gender, take);
+            sql + " AND n.Gender = ? ORDER BY n.Rank = 0, n.Rank LIMIT ?", (int)gender, take);
     }
 
     public async Task SaveDecisionAsync(int nameId, DecisionStatus status)
