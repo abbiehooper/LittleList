@@ -46,12 +46,58 @@
                 BackgroundColor="{StaticResource LLSurface300}">
             <Grid ColumnDefinitions="*,*,*"
                   ColumnSpacing="4"
-                  RadioButtonGroup.GroupName="gender"
-                  RadioButtonGroup.SelectedValue="{Binding SelectedFilter}"
                   SemanticProperties.Description="Show names for">
-                <RadioButton Grid.Column="0" Style="{StaticResource LLSegment}" Content="Boys" Value="Boys" />
-                <RadioButton Grid.Column="1" Style="{StaticResource LLSegment}" Content="Girls" Value="Girls" />
-                <RadioButton Grid.Column="2" Style="{StaticResource LLSegment}" Content="Both" Value="Both" />
+                <Button Grid.Column="0"
+                        Style="{StaticResource LLSegment}"
+                        Text="Boys"
+                        Command="{Binding SelectFilterCommand}"
+                        CommandParameter="Boys">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="Boys">
+                            <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
+                            <Setter Property="BorderColor" Value="{StaticResource LLBorderControl}" />
+                            <Setter Property="TextColor" Value="{StaticResource LLInk}" />
+                            <Setter Property="SemanticProperties.Description" Value="Boys, selected" />
+                            <Setter Property="Shadow">
+                                <Shadow Brush="{StaticResource LLShadowBrush}" Offset="0,4" Radius="16" Opacity="0.06" />
+                            </Setter>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Column="1"
+                        Style="{StaticResource LLSegment}"
+                        Text="Girls"
+                        Command="{Binding SelectFilterCommand}"
+                        CommandParameter="Girls">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="Girls">
+                            <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
+                            <Setter Property="BorderColor" Value="{StaticResource LLBorderControl}" />
+                            <Setter Property="TextColor" Value="{StaticResource LLInk}" />
+                            <Setter Property="SemanticProperties.Description" Value="Girls, selected" />
+                            <Setter Property="Shadow">
+                                <Shadow Brush="{StaticResource LLShadowBrush}" Offset="0,4" Radius="16" Opacity="0.06" />
+                            </Setter>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Column="2"
+                        Style="{StaticResource LLSegment}"
+                        Text="Both"
+                        Command="{Binding SelectFilterCommand}"
+                        CommandParameter="Both">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="Both">
+                            <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
+                            <Setter Property="BorderColor" Value="{StaticResource LLBorderControl}" />
+                            <Setter Property="TextColor" Value="{StaticResource LLInk}" />
+                            <Setter Property="SemanticProperties.Description" Value="Both, selected" />
+                            <Setter Property="Shadow">
+                                <Shadow Brush="{StaticResource LLShadowBrush}" Offset="0,4" Radius="16" Opacity="0.06" />
+                            </Setter>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
             </Grid>
         </Border>
 

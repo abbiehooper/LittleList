@@ -46,6 +46,9 @@ public partial class SwipeViewModel(NameDatabase db) : ObservableObject
     partial void OnSelectedFilterChanged(string value) => LoadCommand.Execute(null);
 
     [RelayCommand]
+    void SelectFilter(string filter) => SelectedFilter = filter;
+
+    [RelayCommand]
     public async Task LoadAsync()
     {
         _queue.Clear();

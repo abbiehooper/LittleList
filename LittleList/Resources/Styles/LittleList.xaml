@@ -29,60 +29,31 @@
         <Setter Property="Padding" Value="12,6" />
     </Style>
 
-    <!-- One option of the segmented "Show names for" control (".ll-seg"). -->
-    <Style x:Key="LLSegment" TargetType="RadioButton">
-        <!-- Each segment fills its third of the control; without this the platform sizes it to its text. -->
+    <!-- One option of the segmented "Show names for" control (".ll-seg").
+         Each segment is a Button that fills its third of the control; the page marks the selected one. -->
+    <Style x:Key="LLSegment" TargetType="Button">
         <Setter Property="HorizontalOptions" Value="Fill" />
         <Setter Property="VerticalOptions" Value="Fill" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="MinimumWidthRequest" Value="0" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="MinimumHeightRequest" Value="44" />
-        <Setter Property="ControlTemplate">
-            <ControlTemplate>
-                <Border x:Name="Pill"
-                        HeightRequest="44"
-                        HorizontalOptions="Fill"
-                        VerticalOptions="Fill"
-                        Padding="0"
-                        StrokeThickness="1.5"
-                        StrokeShape="RoundRectangle 22"
-                        Stroke="Transparent"
-                        BackgroundColor="Transparent">
-                    <VisualStateManager.VisualStateGroups>
-                        <VisualStateGroupList>
-                            <VisualStateGroup x:Name="CheckedStates">
-                                <VisualState x:Name="Checked">
-                                    <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
-                                        <Setter Property="Stroke" Value="{StaticResource LLBorderControl}" />
-                                        <Setter Property="Shadow">
-                                            <Shadow Brush="{StaticResource LLShadowBrush}" Offset="0,4" Radius="16" Opacity="0.06" />
-                                        </Setter>
-                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInk}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                                <VisualState x:Name="Unchecked">
-                                    <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="Transparent" />
-                                        <Setter Property="Stroke" Value="Transparent" />
-                                        <Setter Property="Shadow" Value="{x:Null}" />
-                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInkMuted}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                            </VisualStateGroup>
-                        </VisualStateGroupList>
-                    </VisualStateManager.VisualStateGroups>
-                    <Label x:Name="SegmentText"
-                           x:DataType="RadioButton"
-                           Text="{Binding Content, Source={RelativeSource TemplatedParent}}"
-                           FontFamily="NunitoSansSemiBold"
-                           FontSize="15"
-                           HorizontalTextAlignment="Center"
-                           VerticalTextAlignment="Center"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-                </Border>
-            </ControlTemplate>
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="BorderWidth" Value="1.5" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource LLInkMuted}" />
+        <Setter Property="FontFamily" Value="NunitoSansSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver" />
+                    <VisualState x:Name="Pressed" />
+                    <VisualState x:Name="Disabled" />
+                </VisualStateGroup>
+            </VisualStateGroupList>
         </Setter>
     </Style>
 
