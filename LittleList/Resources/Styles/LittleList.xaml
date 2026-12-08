@@ -40,8 +40,10 @@
         <Setter Property="Padding" Value="0" />
         <Setter Property="CornerRadius" Value="22" />
         <Setter Property="BorderWidth" Value="1.5" />
-        <Setter Property="BorderColor" Value="Transparent" />
-        <Setter Property="BackgroundColor" Value="Transparent" />
+        <!-- Solid track colour, not Transparent: on Windows a transparent button falls back to the
+             system's grey hover/pressed brushes, which flash on every tap. -->
+        <Setter Property="BorderColor" Value="{StaticResource LLSurface300}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource LLSurface300}" />
         <Setter Property="TextColor" Value="{StaticResource LLInkMuted}" />
         <Setter Property="FontFamily" Value="NunitoSansSemiBold" />
         <Setter Property="FontSize" Value="15" />

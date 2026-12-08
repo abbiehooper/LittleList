@@ -13,6 +13,18 @@ public partial class SwipePage : ContentPage
     {
         InitializeComponent();
         BindingContext = _vm = vm;
+        _vm.PropertyChanged += OnViewModelPropertyChanged;
+    }
+
+    // When the deck changes for any reason other than a swipe (e.g. a new filter),
+    // fade the new card in instead of swapping it abruptly.
+    async void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(SwipeViewModel.Current) || _busy || !_vm.HasCurrent) return;
+
+        Card.AbortAnimation("FadeTo");
+        Card.Opacity = 0;
+        await Card.FadeToAsync(1, 160, Easing.CubicOut);
     }
 
     protected override async void OnAppearing()

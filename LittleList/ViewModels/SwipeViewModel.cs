@@ -48,11 +48,18 @@ public partial class SwipeViewModel(NameDatabase db) : ObservableObject
     [RelayCommand]
     void SelectFilter(string filter) => SelectedFilter = filter;
 
-    [RelayCommand]
+    int _loadVersion;
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
     public async Task LoadAsync()
     {
+        // Quick filter taps can overlap; only the newest load may update the deck.
+        var version = ++_loadVersion;
+        var deck = await db.GetDeckAsync(Filter, 50);
+        if (version != _loadVersion) return;
+
         _queue.Clear();
-        await FillAsync();
+        foreach (var n in deck) _queue.Enqueue(n);
         Current = _queue.Count > 0 ? _queue.Dequeue() : null;
     }
 
