@@ -72,7 +72,7 @@
         </Setter>
     </Style>
 
-    <!-- Large round action buttons (".ll-icon-btn--lg"). The icon is drawn on top by the page. -->
+    <!-- Large round action buttons (".ll-icon-btn", large size). The icon is drawn on top by the page. -->
     <Style x:Key="LLRoundButton" TargetType="Button">
         <Setter Property="WidthRequest" Value="72" />
         <Setter Property="HeightRequest" Value="72" />
