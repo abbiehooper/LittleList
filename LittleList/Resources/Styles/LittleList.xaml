@@ -31,10 +31,19 @@
 
     <!-- One option of the segmented "Show names for" control (".ll-seg"). -->
     <Style x:Key="LLSegment" TargetType="RadioButton">
+        <!-- Each segment fills its third of the control; without this the platform sizes it to its text. -->
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="VerticalOptions" Value="Fill" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
         <Setter Property="ControlTemplate">
             <ControlTemplate>
                 <Border x:Name="Pill"
                         HeightRequest="44"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Padding="0"
                         StrokeThickness="1.5"
                         StrokeShape="RoundRectangle 22"
                         Stroke="Transparent"
@@ -46,6 +55,9 @@
                                     <VisualState.Setters>
                                         <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
                                         <Setter Property="Stroke" Value="{StaticResource LLBorderControl}" />
+                                        <Setter Property="Shadow">
+                                            <Shadow Brush="{StaticResource LLShadowBrush}" Offset="0,4" Radius="16" Opacity="0.06" />
+                                        </Setter>
                                         <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInk}" />
                                     </VisualState.Setters>
                                 </VisualState>
@@ -53,6 +65,7 @@
                                     <VisualState.Setters>
                                         <Setter Property="BackgroundColor" Value="Transparent" />
                                         <Setter Property="Stroke" Value="Transparent" />
+                                        <Setter Property="Shadow" Value="{x:Null}" />
                                         <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInkMuted}" />
                                     </VisualState.Setters>
                                 </VisualState>
@@ -64,6 +77,8 @@
                            Text="{Binding Content, Source={RelativeSource TemplatedParent}}"
                            FontFamily="NunitoSansSemiBold"
                            FontSize="15"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
                            HorizontalOptions="Center"
                            VerticalOptions="Center" />
                 </Border>
