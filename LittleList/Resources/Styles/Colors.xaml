@@ -28,7 +28,7 @@
     <Color x:Key="Gray950">#141414</Color>
 
 
-    <!-- LittleList palette (from the LittleList design system). "Night" values are used in dark theme. -->
+    <!-- LittleList palette (from the LittleList design system). -->
     <Color x:Key="LLSurface100">#FBFAF7</Color>
     <Color x:Key="LLSurface200">#FFFFFF</Color>
     <Color x:Key="LLSurface300">#F3F1EC</Color>
@@ -43,19 +43,6 @@
     <Color x:Key="LLBorderControl">#7C8991</Color>
     <Color x:Key="LLShadow">#55646C</Color>
 
-    <Color x:Key="LLSurface100Night">#1E2327</Color>
-    <Color x:Key="LLSurface200Night">#272D32</Color>
-    <Color x:Key="LLSurface300Night">#181C1F</Color>
-    <Color x:Key="LLInkNight">#F2EFE9</Color>
-    <Color x:Key="LLInkMutedNight">#B4BEC4</Color>
-    <Color x:Key="LLBrandNight">#C9D6DC</Color>
-    <Color x:Key="LLSkyNight">#33414A</Color>
-    <Color x:Key="LLBlushNight">#4A3A37</Color>
-    <Color x:Key="LLLoveNight">#EDA9A0</Color>
-    <Color x:Key="LLLoveBorderNight">#A47771</Color>
-    <Color x:Key="LLBorderSubtleNight">#353D43</Color>
-    <Color x:Key="LLBorderControlNight">#8A97A0</Color>
-    <Color x:Key="LLShadowNight">#000000</Color>
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>

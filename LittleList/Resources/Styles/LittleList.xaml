@@ -6,7 +6,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <SolidColorBrush x:Key="LLShadowBrush" Color="{StaticResource LLShadow}" />
-    <SolidColorBrush x:Key="LLShadowNightBrush" Color="{StaticResource LLShadowNight}" />
 
     <!-- Uppercase, letter-spaced small label (".ll-eyebrow" / ".ll-tag" text). -->
     <Style x:Key="LLEyebrow" TargetType="Label">
@@ -16,11 +15,11 @@
         <Setter Property="CharacterSpacing" Value="1.7" />
         <Setter Property="TextTransform" Value="Uppercase" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+        <Setter Property="TextColor" Value="{StaticResource LLInkMuted}" />
     </Style>
 
     <Style x:Key="LLTagText" TargetType="Label" BasedOn="{StaticResource LLEyebrow}">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}" />
+        <Setter Property="TextColor" Value="{StaticResource LLInk}" />
     </Style>
 
     <!-- Pill tag container (".ll-tag"). Set BackgroundColor for the tone. -->
@@ -45,16 +44,16 @@
                             <VisualStateGroup x:Name="CheckedStates">
                                 <VisualState x:Name="Checked">
                                     <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}" />
-                                        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LLBorderControl}, Dark={StaticResource LLBorderControlNight}}" />
-                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
+                                        <Setter Property="Stroke" Value="{StaticResource LLBorderControl}" />
+                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInk}" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Unchecked">
                                     <VisualState.Setters>
                                         <Setter Property="BackgroundColor" Value="Transparent" />
                                         <Setter Property="Stroke" Value="Transparent" />
-                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+                                        <Setter TargetName="SegmentText" Property="Label.TextColor" Value="{StaticResource LLInkMuted}" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
@@ -81,7 +80,7 @@
         <Setter Property="Padding" Value="0" />
         <Setter Property="Text" Value="" />
         <Setter Property="Shadow">
-            <Shadow Brush="{AppThemeBinding Light={StaticResource LLShadowBrush}, Dark={StaticResource LLShadowNightBrush}}"
+            <Shadow Brush="{StaticResource LLShadowBrush}"
                     Offset="0,4" Radius="16" Opacity="0.12" />
         </Setter>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -109,13 +108,13 @@
     </Style>
 
     <Style x:Key="LLPassButton" TargetType="Button" BasedOn="{StaticResource LLRoundButton}">
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}" />
-        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource LLBorderControl}, Dark={StaticResource LLBorderControlNight}}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
+        <Setter Property="BorderColor" Value="{StaticResource LLBorderControl}" />
     </Style>
 
     <Style x:Key="LLLoveButton" TargetType="Button" BasedOn="{StaticResource LLRoundButton}">
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LLBlush}, Dark={StaticResource LLBlushNight}}" />
-        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource LLLoveBorder}, Dark={StaticResource LLLoveBorderNight}}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource LLBlush}" />
+        <Setter Property="BorderColor" Value="{StaticResource LLLoveBorder}" />
     </Style>
 
     <!-- "Love" / "Pass" stamp shown while a card is dragged (".ll-stamp"). -->
@@ -123,8 +122,8 @@
         <Setter Property="StrokeThickness" Value="1.5" />
         <Setter Property="StrokeShape" Value="RoundRectangle 999" />
         <Setter Property="Padding" Value="16,6" />
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LLBorderControl}, Dark={StaticResource LLBorderControlNight}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}" />
+        <Setter Property="Stroke" Value="{StaticResource LLBorderControl}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource LLSurface200}" />
         <Setter Property="VerticalOptions" Value="Start" />
         <Setter Property="Margin" Value="24" />
         <Setter Property="Opacity" Value="0" />

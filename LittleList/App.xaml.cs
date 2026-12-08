@@ -7,6 +7,9 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+
+        // LittleList is designed for light mode only; ignore the device's dark mode setting.
+        UserAppTheme = AppTheme.Light;
     }
 
     protected override Window CreateWindow(IActivationState? activationState)

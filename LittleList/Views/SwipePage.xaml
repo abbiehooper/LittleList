@@ -7,12 +7,12 @@
              x:DataType="vm:SwipeViewModel"
              Title="LittleList"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface100}, Dark={StaticResource LLSurface100Night}}">
+             BackgroundColor="{StaticResource LLSurface100}">
 
     <ContentPage.Resources>
         <Style TargetType="Label">
             <Setter Property="FontFamily" Value="NunitoSans" />
-            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}" />
+            <Setter Property="TextColor" Value="{StaticResource LLInk}" />
             <Setter Property="HorizontalTextAlignment" Value="Center" />
         </Style>
     </ContentPage.Resources>
@@ -43,7 +43,7 @@
                 Padding="4"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 999"
-                BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface300}, Dark={StaticResource LLSurface300Night}}">
+                BackgroundColor="{StaticResource LLSurface300}">
             <Grid ColumnDefinitions="*,*,*"
                   ColumnSpacing="4"
                   RadioButtonGroup.GroupName="gender"
@@ -63,11 +63,11 @@
                     Margin="20,0,20,24"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 32"
-                    Stroke="{AppThemeBinding Light={StaticResource LLBorderSubtle}, Dark={StaticResource LLBorderSubtleNight}}"
-                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}"
+                    Stroke="{StaticResource LLBorderSubtle}"
+                    BackgroundColor="{StaticResource LLSurface200}"
                     InputTransparent="True">
                 <Border.Shadow>
-                    <Shadow Brush="{AppThemeBinding Light={StaticResource LLShadowBrush}, Dark={StaticResource LLShadowNightBrush}}"
+                    <Shadow Brush="{StaticResource LLShadowBrush}"
                             Offset="0,4" Radius="16" Opacity="0.06" />
                 </Border.Shadow>
             </Border>
@@ -79,10 +79,10 @@
                     Padding="0"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 32"
-                    Stroke="{AppThemeBinding Light={StaticResource LLBorderSubtle}, Dark={StaticResource LLBorderSubtleNight}}"
-                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface200}, Dark={StaticResource LLSurface200Night}}">
+                    Stroke="{StaticResource LLBorderSubtle}"
+                    BackgroundColor="{StaticResource LLSurface200}">
                 <Border.Shadow>
-                    <Shadow Brush="{AppThemeBinding Light={StaticResource LLShadowBrush}, Dark={StaticResource LLShadowNightBrush}}"
+                    <Shadow Brush="{StaticResource LLShadowBrush}"
                             Offset="0,12" Radius="32" Opacity="0.12" />
                 </Border.Shadow>
                 <Border.GestureRecognizers>
@@ -101,13 +101,13 @@
                             <Border Style="{StaticResource LLTag}"
                                     Margin="4"
                                     IsVisible="{Binding HasOrigin}"
-                                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSky}, Dark={StaticResource LLSkyNight}}">
+                                    BackgroundColor="{StaticResource LLSky}">
                                 <Label Style="{StaticResource LLTagText}" Text="{Binding OriginTag}" />
                             </Border>
                             <Border Style="{StaticResource LLTag}"
                                     Margin="4"
                                     IsVisible="{Binding HasRank}"
-                                    BackgroundColor="{AppThemeBinding Light={StaticResource LLSurface300}, Dark={StaticResource LLSurface300Night}}">
+                                    BackgroundColor="{StaticResource LLSurface300}">
                                 <Label Style="{StaticResource LLTagText}" Text="{Binding RankTag}" />
                             </Border>
                         </FlexLayout>
@@ -127,7 +127,7 @@
                                        IsVisible="{Binding HasPronunciation}"
                                        FontFamily="CormorantItalic"
                                        FontSize="{OnIdiom Phone=22, Default=26}"
-                                       TextColor="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+                                       TextColor="{StaticResource LLInkMuted}" />
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Spacing="8" IsVisible="{Binding HasMeaning}">
@@ -166,7 +166,7 @@
                        SemanticProperties.HeadingLevel="Level1" />
                 <Label Text="Try another filter above to see more names."
                        FontSize="16"
-                       TextColor="{AppThemeBinding Light={StaticResource LLInkMuted}, Dark={StaticResource LLInkMutedNight}}" />
+                       TextColor="{StaticResource LLInkMuted}" />
             </VerticalStackLayout>
         </Grid>
 
@@ -188,7 +188,7 @@
                       StrokeThickness="1.75"
                       StrokeLineCap="Round"
                       StrokeLineJoin="Round"
-                      Stroke="{AppThemeBinding Light={StaticResource LLInk}, Dark={StaticResource LLInkNight}}"
+                      Stroke="{StaticResource LLInk}"
                       InputTransparent="True" />
             </Grid>
             <Grid WidthRequest="72" HeightRequest="72">
@@ -204,7 +204,7 @@
                       StrokeLineCap="Round"
                       StrokeLineJoin="Round"
                       Fill="Transparent"
-                      Stroke="{AppThemeBinding Light={StaticResource LLLove}, Dark={StaticResource LLLoveNight}}"
+                      Stroke="{StaticResource LLLove}"
                       InputTransparent="True" />
             </Grid>
         </HorizontalStackLayout>
