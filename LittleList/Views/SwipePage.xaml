@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LittleList.ViewModels"
+             x:Class="LittleList.Views.SwipePage"
+             x:DataType="vm:SwipeViewModel"
+             Title="LittleList">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="20">
+
+        <Picker Grid.Row="0"
+                ItemsSource="{Binding FilterOptions}"
+                SelectedIndex="{Binding FilterIndex}"
+                SemanticProperties.Description="Name filter" />
+
+        <Grid Grid.Row="1">
+            <Border x:Name="Card"
+                    IsVisible="{Binding HasCurrent}"
+                    Background="{AppThemeBinding Light=White, Dark={StaticResource Gray900}}"
+                    Stroke="{StaticResource Gray200}"
+                    Padding="24">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="OnPan" />
+                </Border.GestureRecognizers>
+
+                <Grid>
+                    <Label Text="{Binding Current.Text}"
+                           FontSize="48"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           SemanticProperties.HeadingLevel="Level1" />
+
+                    <Label x:Name="SaveLabel" Text="SAVE" Opacity="0"
+                           TextColor="Green" FontSize="32" FontAttributes="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Start" />
+                    <Label x:Name="NopeLabel" Text="NOPE" Opacity="0"
+                           TextColor="Red" FontSize="32" FontAttributes="Bold"
+                           HorizontalOptions="End" VerticalOptions="Start" />
+                </Grid>
+            </Border>
+
+            <Label Text="You've seen every name!"
+                   IsVisible="{Binding IsDeckEmpty}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Button Grid.Column="0" Text="✕ Discard" Clicked="OnDiscardClicked"
+                    IsEnabled="{Binding HasCurrent}"
+                    SemanticProperties.Hint="Discard this name" />
+            <Button Grid.Column="1" Text="♥ Save" Clicked="OnSaveClicked"
+                    IsEnabled="{Binding HasCurrent}"
+                    SemanticProperties.Hint="Save this name" />
+        </Grid>
+    </Grid>
+</ContentPage>
